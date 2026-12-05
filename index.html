@@ -11,6 +11,7 @@
 <meta property="og:title" content="Investory Junior">
 <meta property="og:description" content="A money book for the whole household. Coming soon.">
 <meta property="og:image" content="https://investoryjunior.com/assets/icon-256.png">
+<script>document.documentElement.classList.add("js");</script>
 <style>
   @font-face {
     font-family: "Hanken Grotesk";
@@ -341,6 +342,17 @@
     }
     h1 { margin-top: 28px; }
     .receipt-wrap { margin-bottom: 12px; }
+
+    /* Centred text on a phone. */
+    main > section { text-align: center; }
+    .lede { margin-inline: auto; }
+    .platforms { justify-content: center; }
+
+    /* The receipt sits below the fold on a phone: hold its print and
+       stamp until it scrolls into view (the script adds .seen). */
+    .js .receipt-wrap:not(.seen),
+    .js .receipt-wrap:not(.seen) .stamp { animation-play-state: paused; }
+    .js .receipt-wrap:not(.seen) { visibility: hidden; }
     .stamp { right: -6px; }
     .coin { left: -10px; }
   }
@@ -429,6 +441,21 @@
   document.getElementById("date").textContent =
     `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
   document.getElementById("year").textContent = now.getFullYear();
+
+  // Start the receipt's print-and-stamp once its top has been scrolled up
+  // to the middle of the screen (the bottom half of the screen doesn't count).
+  const receipt = document.querySelector(".receipt-wrap");
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        receipt.classList.add("seen");
+        seen.disconnect();
+      }
+    }, { rootMargin: "0px 0px -50% 0px" });
+    seen.observe(receipt);
+  } else {
+    receipt.classList.add("seen");
+  }
 </script>
 </body>
 </html>
