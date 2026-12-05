@@ -348,11 +348,9 @@
     .lede { margin-inline: auto; }
     .platforms { justify-content: center; }
 
-    /* The receipt sits below the fold on a phone: hold its print and
-       stamp until it scrolls into view (the script adds .seen). */
-    .js .receipt-wrap:not(.seen),
-    .js .receipt-wrap:not(.seen) .stamp { animation-play-state: paused; }
-    .js .receipt-wrap:not(.seen) { visibility: hidden; }
+    /* The stamp sits below the fold on a phone: hold it until it
+       scrolls into view (the script adds .seen). */
+    .js .stamp:not(.seen) { animation-play-state: paused; }
     .stamp { right: -6px; }
     .coin { left: -10px; }
   }
@@ -442,19 +440,24 @@
     `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
   document.getElementById("year").textContent = now.getFullYear();
 
-  // Start the receipt's print-and-stamp once its top has been scrolled up
-  // to the middle of the screen (the bottom half of the screen doesn't count).
-  const receipt = document.querySelector(".receipt-wrap");
+  // Bring the stamp down once it is in the top three quarters of the screen.
+  // Its 1.5 s delay waits for the receipt to print; if the receipt printed
+  // long ago, stamp almost at once.
+  const stamp = document.querySelector(".stamp");
+  const land = () => {
+    if (performance.now() > 1500) stamp.style.animationDelay = ".15s";
+    stamp.classList.add("seen");
+  };
   if ("IntersectionObserver" in window) {
     const seen = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) {
-        receipt.classList.add("seen");
+        land();
         seen.disconnect();
       }
-    }, { rootMargin: "0px 0px -50% 0px" });
-    seen.observe(receipt);
+    }, { rootMargin: "0px 0px -25% 0px" });
+    seen.observe(stamp);
   } else {
-    receipt.classList.add("seen");
+    land();
   }
 </script>
 </body>
