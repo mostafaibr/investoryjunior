@@ -34,6 +34,13 @@
 
   html { background: var(--teal); }
 
+  /* The tilted receipt, stamp and coin poke past the edges on a phone;
+     clip them so the page never scrolls sideways. */
+  html, body { overflow-x: hidden; }
+  @supports (overflow: clip) {
+    html, body { overflow-x: clip; }
+  }
+
   body {
     min-height: 100vh;
     min-height: 100svh;
