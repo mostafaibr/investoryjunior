@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a ledger · Investory Junior</title>
+<meta name="description" content="You were invited to a ledger in Investory Junior.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#01a19d">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Join my ledger in Investory Junior">
+<meta property="og:description" content="Tap to open the app and join.">
+<meta property="og:image" content="https://investoryjunior.com/assets/icon-256.png">
+<style>
+  @font-face {
+    font-family: "Hanken Grotesk";
+    src: url("fonts/HankenGrotesk-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  :root {
+    --teal: #01a19d;
+    --teal-deep: #00807c;
+    --paper: #fbf7ee;
+    --ink: #1f2a2b;
+    --ink-soft: #5d6869;
+    --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html { background: var(--teal); }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    color: var(--paper);
+    background:
+      radial-gradient(circle at 1px 1px, rgb(255 255 255 / .13) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      var(--teal);
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+  }
+
+  main {
+    width: min(380px, 100%);
+    text-align: center;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: .01em;
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand img {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    box-shadow: 0 0 0 2px rgb(255 255 255 / .35);
+  }
+
+  h1 {
+    margin-top: 28px;
+    font-size: 34px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -.03em;
+  }
+
+  .card {
+    margin-top: 24px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 26px 22px 22px;
+    box-shadow: 0 18px 30px rgb(0 60 58 / .3);
+  }
+
+  .label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .code {
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    /* The letter spacing also follows the last letter; even it out. */
+    padding-left: .18em;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+
+  .hint {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .buttons {
+    margin-top: 22px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .button {
+    display: block;
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 14px;
+    border: 0;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .button.primary { background: var(--teal); color: #fff; }
+  .button.primary:active { background: var(--teal-deep); }
+  .button.secondary {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px rgb(31 42 43 / .25);
+  }
+
+  .steps {
+    margin-top: 24px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgb(251 247 238 / .9);
+  }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/">
+    <img src="assets/icon-256.png" alt="" width="44" height="44">
+    Investory Junior
+  </a>
+
+  <div id="invite">
+    <h1>You’re invited to a ledger</h1>
+
+    <div class="card">
+      <div class="label">Invite code</div>
+      <div class="code" id="code"></div>
+      <p class="hint">Valid for 7 days, works once.</p>
+
+      <div class="buttons">
+        <a class="button primary" id="open" href="#">Open Investory Junior</a>
+        <button class="button secondary" id="copy" type="button">Copy code</button>
+      </div>
+    </div>
+
+    <p class="steps">
+      If the button doesn’t open the app, open Investory Junior yourself,
+      go to Join a ledger and enter the code.
+    </p>
+  </div>
+
+  <div id="broken" hidden>
+    <h1>This invite link isn’t complete</h1>
+    <p class="steps">Ask the person who sent it for a new invite.</p>
+  </div>
+</main>
+
+<script>
+  // investoryjunior.com/join?code=ABC234 (app spec 012). Codes are 6 of
+  // these letters and digits, no O/0 or I/1, like the app and the server.
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const raw = new URLSearchParams(location.search).get("code") || "";
+  const code = raw.replace(/\s/g, "").toUpperCase();
+  const valid = code.length === 6 && [...code].every((c) => alphabet.includes(c));
+
+  if (!valid) {
+    document.getElementById("invite").hidden = true;
+    document.getElementById("broken").hidden = false;
+  } else {
+    document.getElementById("code").textContent = code;
+    // The app's own link: opens it straight at Join a ledger.
+    document.getElementById("open").href = `investoryjunior://join/${code}`;
+
+    const copy = document.getElementById("copy");
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        copy.textContent = "Copied";
+      } catch {
+        // Some in-app browsers block the clipboard: select it instead.
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById("code"));
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copy.textContent = "Press and hold the code to copy";
+      }
+    });
+  }
+</script>
+</body>
+</html>
