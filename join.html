@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join a ledger · Investory Junior</title>
-<meta name="description" content="You were invited to a ledger in Investory Junior.">
+<title>Join a wallet · Investory Junior</title>
+<meta name="description" content="You were invited to a wallet in Investory Junior.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#01a19d">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="Join my ledger in Investory Junior">
+<meta property="og:title" content="Join my wallet in Investory Junior">
 <meta property="og:description" content="Tap to open the app and join.">
 <meta property="og:image" content="https://investoryjunior.com/assets/icon-256.png">
 <style>
@@ -154,7 +154,7 @@
   </a>
 
   <div id="invite">
-    <h1>You’re invited to a ledger</h1>
+    <h1>You’re invited to a wallet</h1>
 
     <div class="card">
       <div class="label">Invite code</div>
@@ -169,7 +169,7 @@
 
     <p class="steps">
       If the button doesn’t open the app, open Investory Junior yourself,
-      go to Join a ledger and enter the code.
+      go to Join a wallet and enter the code.
     </p>
   </div>
 
@@ -192,7 +192,7 @@
     document.getElementById("broken").hidden = false;
   } else {
     document.getElementById("code").textContent = code;
-    // The app's own link: opens it straight at Join a ledger.
+    // The app's own link: opens it straight at Join a wallet.
     document.getElementById("open").href = `investoryjunior://join/${code}`;
 
     const copy = document.getElementById("copy");
