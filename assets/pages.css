@@ -1,0 +1,154 @@
+/* The text pages: privacy, terms, support, delete-account. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/HankenGrotesk-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --teal: #01a19d;
+  --teal-deep: #006b68;
+  --paper: #fbf7ee;
+  --ink: #1f2a2b;
+  --ink-soft: #566162;
+  --line: rgb(31 42 43 / .16);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html {
+  background: var(--teal);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+
+body {
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / .13) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    var(--teal);
+  padding: 32px 16px;
+}
+
+.top, main, footer { width: min(760px, 100%); margin-inline: auto; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  color: var(--paper);
+  text-decoration: none;
+}
+.brand img {
+  width: 44px; height: 44px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / .35);
+}
+
+main {
+  margin-top: 24px;
+  background: var(--paper);
+  border-radius: 20px;
+  padding: 44px 48px 48px;
+  box-shadow: 0 18px 30px rgb(0 60 58 / .3);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 44px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.date { margin-top: 10px; color: var(--ink-soft); font-size: 15px; }
+
+h2 {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1.5px dashed var(--line);
+  font-size: 23px;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -.01em;
+}
+h3 { margin-top: 24px; font-size: 18px; line-height: 1.35; font-weight: 700; }
+
+p, ul, ol, .table { margin-top: 14px; }
+ul, ol { padding-left: 22px; }
+li + li { margin-top: 8px; }
+
+main a { color: var(--teal-deep); text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+.draft {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: 1.5px dashed #c79312;
+  border-radius: 14px;
+  background: rgb(244 196 58 / .18);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.draft + p { margin-top: 20px; }
+
+.short { margin-top: 24px; padding: 20px 22px; border-radius: 14px; background: rgb(1 161 157 / .1); }
+.short h2 { margin: 0; padding: 0; border: 0; font-size: 18px; }
+
+/* A wide table scrolls in its own box, never the page; on a phone it stacks. */
+.table { overflow-x: auto; }
+table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; }
+
+.button {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 13px 20px;
+  border-radius: 14px;
+  background: var(--teal-deep);
+  font-weight: 700;
+  text-decoration: none;
+}
+main a.button { color: #fff; }
+
+footer {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 15px;
+  color: var(--paper);
+}
+footer a { color: inherit; }
+
+@media (max-width: 600px) {
+  main { padding: 30px 22px 34px; }
+
+  /* Rows stack: each cell under its column's name. */
+  table { min-width: 0; font-size: 16px; }
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 0; border: 0; }
+  td + td { margin-top: 8px; }
+  td:first-child { font-weight: 700; }
+  td + td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+}
+
+@media print {
+  html, body { background: #fff; }
+  body { padding: 0; }
+  main { box-shadow: none; padding: 0; }
+  .top, footer { display: none; }
+}

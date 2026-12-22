@@ -321,6 +321,8 @@
     color: rgb(251 247 238 / .75);
     border-top: 1px solid rgb(251 247 238 / .2);
   }
+  footer nav { display: flex; gap: 18px; }
+  footer a { color: var(--paper); text-underline-offset: 3px; }
 
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes print {
@@ -430,6 +432,11 @@
 
 <footer>
   <span>© <span id="year">2026</span> Investory Junior</span>
+  <nav aria-label="Legal and support">
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/support">Support</a>
+  </nav>
   <span>Made at a kitchen table.</span>
 </footer>
 
