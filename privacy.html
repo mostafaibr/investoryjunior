@@ -21,7 +21,7 @@
 
 <main>
 <h1>Privacy policy</h1>
-<p class="date">Investory Junior app and investoryjunior.com. Draft of 31 December 2026.</p>
+<p class="date">Investory Junior app and investoryjunior.com. Draft of 2 January 2027.</p>
 <p class="draft"><strong>Not released yet.</strong> Investory Junior is being prepared for the App Store and Google Play. This is a draft: it describes the app as it works today and may change. The final version will be published here with the release.</p>
 
 <div class="short">
@@ -30,6 +30,7 @@
     <li>Without an account, your wallets stay on your phone.</li>
     <li>With an account, they are also kept on our server, so we can back them up, sync them and let you share them.</li>
     <li>Voice entry and receipt scan are off until you accept them. They use an AI model to fill in the form.</li>
+    <li>The granny’s reports are off until you accept them too. The AI model writes them from the wallet’s figures. In a shared wallet, anyone in it can ask for one.</li>
     <li>No ads, no analytics, no tracking. We never sell your data.</li>
     <li>You can delete your account and its data in the app, or <a href="/delete-account">by email</a>.</li>
   </ul>
@@ -54,6 +55,8 @@
     <tr><td data-label="Data">Your profile photo or avatar, if you set one</td><td data-label="Why">To show it on your phones and to the people you share a wallet with</td><td data-label="Legal basis">Our contract with you</td></tr>
     <tr><td data-label="Data">Invites you create or use, and failed tries to join a wallet</td><td data-label="Why">To let people join, and to stop someone guessing codes</td><td data-label="Legal basis">Our contract with you, and our legitimate interest in security</td></tr>
     <tr><td data-label="Data">How many voice and scan entries you make each day</td><td data-label="Why">To apply the daily limit</td><td data-label="Legal basis">Our legitimate interest in controlling cost and misuse</td></tr>
+    <tr><td data-label="Data">The granny’s last report to you: its text and the figures in it, the wallet it is about, its language and dates, and your question if you typed it yourself</td><td data-label="Why">To show it to you again, also on your other phones, and to give you one report a week</td><td data-label="Legal basis">Your consent</td></tr>
+    <tr><td data-label="Data">How many of the questions you type in a day the granny refuses, because they aren’t about the wallet</td><td data-label="Why">To stop at five a day</td><td data-label="Legal basis">Our legitimate interest in controlling cost and misuse</td></tr>
     <tr><td data-label="Data">Technical data: IP address, device and app type, times of sign-in and requests, errors</td><td data-label="Why">To run the service, keep it secure and fix problems</td><td data-label="Legal basis">Our legitimate interest in a safe, working service</td></tr>
     <tr><td data-label="Data">What you write to us</td><td data-label="Why">To answer you</td><td data-label="Legal basis">Our legitimate interest in answering, or our contract with you</td></tr>
   </tbody>
@@ -72,7 +75,22 @@
   </tbody>
 </table></div>
 <p>With each request, the AI model also gets your category names, the currencies, the local time and the language, but not your email address or account number. The AI model is provided by Mistral AI, in France. We don’t keep the audio, the photo or the text. Mistral AI may keep them for a while to check for misuse. We have turned off their use for training AI.</p>
-<p>The AI model only suggests how to fill in the form. You check it and save it yourself. We make no automated decisions that have legal or similar effects on you.</p>
+<p>Here the AI model only suggests how to fill in the form. You check it and save it yourself.</p>
+
+<h3 id="granny">The granny’s reports</h3>
+<p>You can ask the granny about a wallet, and the AI model writes her report. This needs an account and is off until you accept it on a page that says what is sent. The legal basis is your consent. You can take it back at any time in Profile → Data, by turning off Granny’s reports. The rest of the app keeps working.</p>
+<p>When you ask, this goes through our server to the AI model, as far as the question needs it:</p>
+<ul>
+  <li>your question, word for word if you typed it yourself, and the language of the report;</li>
+  <li>the currency, the dates of the period and of the one it is compared with, and the days left in the month;</li>
+  <li>the totals in, out and by category, with the categories’ names, and the monthly limits;</li>
+  <li>up to five of the biggest expenses: amount, day and category;</li>
+  <li>savings goals not reached yet: name, target, amount saved and the month you want to reach it by.</li>
+</ul>
+<p>We never send the AI model your notes, the wallet’s name, your nickname, your email address or your account number. A question you type is sent as it is, so please don’t put names, passwords or health details in it.</p>
+<p>The AI model is Mistral AI’s here too. Mistral AI may keep what is sent for a while to check for misuse. We have turned off its use for training AI. We keep only the last report, with the figures in it and the question you typed.</p>
+<p>In a shared wallet, anyone in it can ask for a report, and everyone’s entries count, also yours if you don’t use the reports yourself. Only the person who asked can read the report. Before you share a wallet or join one, a page tells you this and asks you to accept it. If you don’t, the wallet isn’t shared, or you don’t join it. Turning off Granny’s reports later doesn’t stop the others from asking.</p>
+<p>A report only comments on the wallet’s figures. It can be wrong, and it changes nothing in the wallet. We make no automated decisions that have legal or similar effects on you, here or with voice entry and receipt scan.</p>
 
 <h3>Phone permissions</h3>
 <p>The app asks for the microphone and speech recognition when you use Voice, and for the camera when you scan a receipt. When you pick a photo, the app gets only the one you pick. It doesn’t ask for your location or contacts.</p>
@@ -82,13 +100,13 @@
 
 <h2 id="sharing">Who receives your data</h2>
 <h3>People you share a wallet with</h3>
-<p>Up to five other people can join a wallet you own. Everyone in it sees its entries, its monthly limits, its savings goals, the nickname, photo or avatar and email address of each person, and who added or changed an entry. Only invite people you trust with that.</p>
+<p>Up to five other people can join a wallet you own. Everyone in it sees its entries, its monthly limits, its savings goals, the nickname, photo or avatar and email address of each person, and who added or changed an entry. Anyone in it can also ask for a report about it, and its figures then go to the AI model: see <a href="#granny">The granny’s reports</a>. Only invite people you trust with that.</p>
 <h3>Companies that work for us</h3>
 <div class="table"><table>
   <thead><tr><th>Company</th><th>What for</th><th>Where</th></tr></thead>
   <tbody>
     <tr><td data-label="Company"><a href="https://supabase.com/privacy">Supabase</a></td><td data-label="What for">Database, sign-in and server functions</td><td data-label="Where">The database is in Frankfurt, Germany. Server functions and technical logs can be handled in other countries</td></tr>
-    <tr><td data-label="Company"><a href="https://legal.mistral.ai/terms/privacy-policy">Mistral AI</a></td><td data-label="What for">The AI model for voice entry and receipt scan</td><td data-label="Where">European Union by default</td></tr>
+    <tr><td data-label="Company"><a href="https://legal.mistral.ai/terms/privacy-policy">Mistral AI</a></td><td data-label="What for">The AI model for voice entry, receipt scan and the granny’s reports</td><td data-label="Where">European Union by default</td></tr>
     <tr><td data-label="Company"><a href="https://resend.com/legal/privacy-policy">Resend</a></td><td data-label="What for">Sending the sign-in emails, and the emails about deleting your account. It gets your email address and the message</td><td data-label="Where">United States</td></tr>
   </tbody>
 </table></div>
@@ -113,7 +131,9 @@
   <li><strong>Your nickname, photo or avatar:</strong> until you change or remove it, or delete your account. They are removed from a shared wallet when you leave or are removed, or about 30 days after the wallet is deleted. The other people’s phones follow the next time they sync.</li>
   <li><strong>Your email address in a shared wallet:</strong> erased from it about 30 days after you leave or are removed, or after the wallet is deleted.</li>
   <li><strong>Voice and scan counts:</strong> about a week. Older days are removed the next time you use either.</li>
-  <li><strong>Audio, photos and text sent to the AI model:</strong> we don’t keep them.</li>
+  <li><strong>The granny’s last report, and the question you typed for it:</strong> until your next report replaces it, its wallet is erased, or you delete your account. It can still show an amount you have deleted since. While Granny’s reports is off, or once you have left the shared wallet it is about, you can’t open it, but it stays on our server until then. To have it erased sooner, write to us.</li>
+  <li><strong>Questions the granny refused:</strong> we don’t keep them, only how many there were on the last day she refused one. That number stays until she refuses one on another day, or you delete your account.</li>
+  <li><strong>Audio, photos, text and figures sent to the AI model:</strong> we don’t keep them, except what is in the granny’s last report.</li>
   <li><strong>Backups and technical logs of our server:</strong> up to 30 days. A security record of sign-ins and account deletions, which can include your email and IP address, may be kept longer, only for security.</li>
   <li><strong>Emails we still have to send you:</strong> until they are sent, and for 3 days at most.</li>
   <li><strong>Emails you send us:</strong> up to two years after the last message.</li>
@@ -129,7 +149,7 @@
   <li>correct it or delete it;</li>
   <li>limit how we use it, or stop a use based on our legitimate interest.</li>
 </ul>
-<p>You can also withdraw your consent to voice entry and receipt scan at any time. That doesn’t affect what was done before. Under French law, you can leave instructions about your data after your death.</p>
+<p>You can also withdraw your consent to voice entry, receipt scan and the granny’s reports at any time. That doesn’t affect what was done before. Under French law, you can leave instructions about your data after your death.</p>
 <p>Write to <a href="mailto:support@investoryjunior.com?subject=Privacy%20request">support@investoryjunior.com</a> from the email address of your account, so we know it is you. We answer within one month, for free. You are never treated worse for using your rights.</p>
 <p>If you think we got something wrong, please tell us first. You can also complain to the French data protection authority, the <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>, or to the authority where you live.</p>
 
